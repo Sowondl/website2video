@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website → Video</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0f0f17;color:#e8e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:60px 20px}
+h1{font-size:2.4rem;font-weight:700;margin-bottom:8px;letter-spacing:-.5px}
+.sub{color:#888;margin-bottom:48px;font-size:1.05rem}
+.row{display:flex;gap:12px;width:100%;max-width:680px;margin-bottom:48px}
+input{flex:1;padding:14px 18px;border-radius:10px;border:1px solid #2a2a3a;background:#1a1a28;color:#e8e8f0;font-size:1rem;outline:none;transition:border-color .2s}
+input:focus{border-color:#5a7fff}
+#gen{padding:14px 28px;border-radius:10px;background:#5a7fff;color:#fff;border:none;font-size:1rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s}
+#gen:hover{background:#4060e8}
+#gen:disabled{background:#333;cursor:not-allowed;color:#666}
+#status{width:100%;max-width:680px}
+.prog{display:none}
+.step{font-size:.95rem;color:#aaa;margin-bottom:10px}
+.track{height:6px;border-radius:3px;background:#2a2a3a;margin-bottom:32px}
+.fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#5a7fff,#9b59f5);transition:width .4s;width:0%}
+#result{display:none;width:100%;max-width:900px}
+video{width:100%;border-radius:12px;background:#000;display:block}
+.dls{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+a.dl{padding:12px 24px;border-radius:8px;background:#1e1e2e;border:1px solid #2a2a3a;color:#ccc;text-decoration:none;font-size:.9rem;transition:all .2s}
+a.dl:hover{background:#2a2a3a;color:#fff;border-color:#5a7fff}
+.cap{margin-top:20px;padding:16px 20px;background:#1a1a28;border-radius:10px;border-left:3px solid #5a7fff;font-size:.95rem;color:#ccc;white-space:pre-wrap;line-height:1.6}
+.err{margin-top:16px;padding:14px 18px;background:#2a1010;border-radius:10px;border-left:3px solid #e55;color:#f88;font-size:.9rem}
+.newbtn{margin-top:24px;padding:12px 24px;border-radius:8px;background:transparent;border:1px solid #3a3a4a;color:#aaa;cursor:pointer;font-size:.9rem;transition:all .2s}
+.newbtn:hover{background:#2a2a3a;color:#fff}
+</style>
+</head>
+<body>
+<h1>Website → Video</h1>
+<p class="sub">Enter a website URL to generate a 20-second launch video</p>
+<div class="row">
+  <input id="url" type="url" placeholder="https://yourproduct.com" autocomplete="off">
+  <button id="gen">Generate</button>
+</div>
+<div id="status">
+  <div class="prog" id="prog">
+    <p class="step" id="step">Starting…</p>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+</div>
+<div id="result">
+  <video id="vid" controls playsinline></video>
+  <div class="dls" id="dls"></div>
+  <div class="cap" id="cap"></div>
+  <button class="newbtn" onclick="reset()">Generate another</button>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
